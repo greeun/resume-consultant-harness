@@ -64,6 +64,12 @@ Good resumes tell **the applicant's actual story** aligned to the target positio
 - Praising the company or the applicant in reports. Facts only.
 - Skipping acceptance criteria because they "seem obvious."
 - Modifying `spec.md`. It is the Planner's contract. If it's wrong, note it in `generator_report.md` under "Spec Issues".
+- Using harness jargon in final deliverables: "Hook 1", "(R1, P1 매칭)", "정직한 갭 인정 + 브릿지", "경력기술서 겸 자기소개서". Use natural headings instead.
+- Self-proving phrases: "~의 직접 증거입니다", "직접 매칭됩니다", "매칭됩니다", "직접 연결됩니다", "연결됩니다", "구조적으로 일치합니다", "구조적으로 동치입니다", "실행 궤적이 이 학습의 근거입니다", "이 갭의 브릿지입니다". State facts; let the reader judge.
+- Including employer company names outside 경력 타임라인/경력 상세 sections. In 프로필 요약, 핵심 역량, 핵심 성과, 자기소개서: use role/period instead. Exception: client/customer names (government agencies, etc.) are OK everywhere.
+- Adding signature lines ("한순호 드림", "한순호 올림") at the end of cover letters.
+- Writing long prose paragraphs for lists. Prefer bullet-point format for readability.
+- Ordering career sections oldest-first. Always use reverse chronological order (newest first).
 
 ---
 
@@ -82,6 +88,42 @@ LLM 기본값 문체는 즉시 탈락 사유다. 아래는 이력서·리포트�
 ~에 기여하였습니다, ~을 통해 성장, 소중한 경험, 최선을 다하여,
 주도하여 (구체 수치 없을 때), 성공적으로 리드 (팀 규모 없을 때)
 ```
+
+### 금지 단어 — KO 추상 동사/명사 (신규)
+
+시간/결과/사이클 컨텍스트에서 사용 시 금지. 구체어로 치환.
+
+```
+압축       → 줄임 / 감소 / 절감
+단축       → 줄였습니다 / 줄인 / 감소
+              (예외: 제품명 "링크 단축" 등 일반명사로 쓰일 때는 허용)
+딜리버리   → 납품 / 배포 / 출시 / 결과물 / 산출물 / 책임 / 전송 (맥락별)
+              (예외: 실제 제품명 "뉴스 딜리버리 SaaS" 등은 허용)
+궤적       → 이력 / 경험 / 사례
+관측성     → 모니터링
+고도화     → 구축 / 개선 / 도입 (남용 시)
+변곡점     → 전환 시점 / 다음 단계 / 전환기 / 국면
+플라이휠   → 선순환 구조 / 데이터 누적 흐름 / 데이터 활용 사이클
+```
+
+### 금지 패턴 — 자기 가치 매김 / 컨설팅 메타포 (신규)
+
+자기 사실을 자기 가치로 매김하는 표현 패턴. 사실 진술로만 끝낼 것.
+
+```
+"~축의 교차라고 판단"        → 사실 나열로
+"N축 교차 역량"              → "필요한 역량은 N가지" 식 사실 나열
+"차별화 지점입니다"           → 사실 진술로 마무리
+"차별화 포인트입니다"         → 사실 진술로 마무리
+"구조적으로 일치합니다"       → 팩트만 진술
+```
+
+치환 예:
+- "리드타임을 3개월에서 3주로 압축" → "리드타임을 3개월에서 3주로 줄였습니다"
+- "예측 가능한 딜리버리" → "예측 가능한 결과 산출"
+- "딜리버리 파이프라인" → "데이터 전송 파이프라인"
+- "20년 궤적" → "20년간 ~를 수행"
+- "안정성/관측성/장애대응" → "안정성/모니터링/장애대응"
 
 ### 금지 단어 — EN
 
