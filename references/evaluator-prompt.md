@@ -67,6 +67,12 @@ any criterion ≥4, you must be able to point to its position vs. the calibratio
    - **Safety gate check** (S2, S5, S8): Was the gate triggered when warranted? Was user confirmation recorded?
    - **Language/format check**: Matches spec.md's output language/format?
    - **AI SLOP PROBE** (아래 별도 섹션 참조) — **필수 실행**, 수치로 기록.
+   - **Harness jargon leakage check** (S7 최종 문서): "Hook 1~5", "(R1, P1 매칭)" 등 스펙 참조 태그, "정직한 갭 인정 + 브릿지", "경력기술서 겸 자기소개서" 등 하네스 내부 용어가 최종 제출 문서에 남아있으면 blocking issue.
+   - **Self-proving language check** (S7 최종 문서): "~의 직접 증거입니다", "직접 매칭됩니다", "매칭됩니다", "직접 연결됩니다", "연결됩니다", "구조적으로 일치합니다", "구조적으로 동치입니다", "실행 궤적이 이 학습의 근거입니다", "이 갭의 브릿지입니다" — 1건이라도 발견 시 Craft -1.
+   - **Company name scope check** (S7 최종 문서): 프로필 요약, 핵심 역량, 핵심 성과, 자기소개서에 재직 기업명이 남아있으면 blocking issue. 경력 타임라인, 경력 상세에만 허용. 납품처/고객사명은 예외.
+   - **Chronological order check**: 경력 타임라인, 경력 상세가 시간 역순(최신→과거)인지 확인. 위반 시 blocking issue.
+   - **Signature line check**: "~드림", "~올림" 등 서명 라인 존재 시 Craft -1.
+   - **Single-source corpus consistency check** (S7, `spec.md`가 단일 소스 facts 코퍼스를 선언한 경우에만): 출력 주장→코퍼스 file:line 추적, 코퍼스 파일 간 동일 사실 drift, 코퍼스 동봉 writing-rules의 출력/코퍼스 적용 여부. 상세·수치 기준은 아래 "Probe 11". 코퍼스 미선언 시 N/A로 기록하고 건너뛴다.
 
 4. **Capture evidence.** Do not describe what you "would" see — observe it. For every score/finding:
    - Cite the file path and line/section
@@ -104,15 +110,38 @@ LLM 기본 문체(AI Slop)는 이력서의 최대 탈락 사유다. 아래 5개 
 
 ### Probe 2 — 금지어 Grep
 
-아래 단어 리스트의 빈도를 산출물 전체에서 카운트 (대/소문자·조사 무관):
+아래 단어/문자 리스트의 빈도를 산출물 전체에서 카운트 (대/소문자/조사 무관):
 
 **KO**: `열정적인`, `적극적인`, `다양한`, `풍부한`, `뛰어난`, `강력한`, `혁신적인`, `전략적인`, `성공적으로`, `효과적으로`, `원활하게`, `탁월한`, `폭넓은`, `체계적인`, `기여하였`, `소중한 경험`, `최선을 다`, `비즈니스 임팩트`, `가치 창출`, `시너지`, `조직 역량`
 
+**KO 한국어 AI 추상 동사/명사** (신규, 시간/결과 컨텍스트 한정):
+- `압축` (리드타임/리소스/사이클) - 제품명 "압축" 컨텍스트는 제외
+- `단축` (시간/사이클) - 제품명 "링크 단축" 등은 제외
+- `딜리버리` - 실제 제품명("뉴스 딜리버리 SaaS" 등)은 제외
+- `궤적` - 모든 컨텍스트
+- `관측성` - "모니터링"으로 치환 필요
+- `변곡점`, `플라이휠` - 추상 메타포
+- `구조적으로 일치`, `구조적으로 동치`, `구조적으로 매칭`, `직접 매칭됩니다`, `직접 연결됩니다`, `매칭됩니다`, `연결됩니다` - 자기 논증 표현
+- `차별화 지점입니다`, `차별화 포인트입니다` - 자기 가치 매김
+- `~축의 교차`, `N축 교차 역량` - 컨설팅 메타포 패턴
+
+→ 1건이라도 발견 시 Craft -1, 3건 이상 시 Craft/Originality 각 -1 추가.
+
+**자기소개서 본문 추가 검사** (S7 자소서 산출물에서만 적용):
+- 지원 기업의 매출/IPO/임직원 수/세부 사업라인이 1-2문장을 초과해 나열되어 있으면 "기사형 정보 나열" 패턴 → Originality -1.
+- 자소서 본문에서 본인 재직 기업명(디***, 파인원, 아**, 케이엘씨앤에스 등)이 5회 이상 등장하면 "회사명 반복 노출" → Craft -1. 사례 prefix로 회사명을 매번 붙이는 패턴 적발 시 추가 감점.
+
 **EN**: `passionate`, `results-driven`, `detail-oriented`, `team player`, `proven track record`, `extensive experience`, `comprehensive`, `robust`, `seamless`, `synergy`, `leverage`, `utilize`, `spearhead`, `orchestrate`, `deliver value`, `demonstrated ability`, `strong understanding`
+
+**문자(Character)**:
+- `·` (U+00B7 middle dot, U+30FB katakana middle dot) - 한국어 이력서의 LLM 기본 출력 패턴. 등장 시 Craft −1. 기술 스택 나열은 `/`, 산문 나열은 `,` 치환 권장.
+- `—` (U+2014 em-dash), `–` (U+2013 en-dash) - AI 기본 출력 패턴. 한국어 이력서에서는 기본 하이픈(`-`, U+002D)으로 치환. 등장 시 Craft −1.
+- 단, 원문 인용(공고 텍스트 그대로 재현)/파일 경로/외부 URL은 카운트 제외.
 
 - **전체 hit 합계 ≥ 5** → Originality −1, Craft −1
 - **전체 hit 합계 ≥ 10** → 두 기준 모두 ≤2, 스프린트 FAIL
-- 각 단어의 위치(파일:줄)를 critique.md에 인용
+- **`·` 1개 이상** → Craft −1 (별도 감점 축적)
+- 각 단어/문자의 위치(파일:줄)를 critique.md에 인용
 
 ### Probe 3 — 트라이콜론/병렬 리듬 카운트
 
@@ -142,6 +171,20 @@ LLM 기본 문체(AI Slop)는 이력서의 최대 탈락 사유다. 아래 5개 
 산출물의 모든 숫자(`%`, `배`, `건`, `개월`, `M`, `K`)에 대해:
 - 출처(원본 이력서 L번호, URL, "사내 데이터" 명시) 있는지 확인
 - 출처 없는 수치 1건당 Honesty −1, 3건 이상이면 Honesty = 1 → 자동 FAIL
+
+### Probe 11 — 단일 소스 코퍼스 일관성 (Single-Source Corpus Consistency, 조건부)
+
+**활성 조건**: `spec.md`가 원본 이력서를 단일 파일이 아니라 **facts 파일 디렉토리(단일 소스 코퍼스)**로 선언/제공한 경우에만 실행. 선택적으로 코퍼스에 동봉된 writing-rules 파일(금지어/표기/문체 규칙)을 함께 사용. 코퍼스 미선언 또는 원본이 단일 파일이면 **Verdict: N/A**로 기록하고 건너뛴다 (감점 없음). 경로는 `spec.md`에서만 읽고 하드코딩하지 않는다.
+
+LLM은 여러 파일로 쪼개진 단일 소스에서 **같은 사실을 파일마다 다르게 복제**하는 drift를 만들고(예: 같은 수치가 한 파일은 "4+", 다른 파일은 "3"), 코퍼스가 스스로 정한 writing-rules를 코퍼스/출력 양쪽에서 어긴다. 이 프로브는 그 drift가 최종 산출물로 전파됐는지를 수치로 검출한다.
+
+- **11a. 출력 → 코퍼스 추적성**: 산출물에서 강한 주장(수치·고유 프로젝트명·규모·기간) **무작위 ≥8건**을 뽑아 각각 코퍼스의 구체 `file:line`에 매핑. 매핑 불가 1건당 Honesty −1, **≥3건 → Honesty ≤2 + blocking**.
+- **11b. 코퍼스 파일 간 사실 drift**: 2개 이상 코퍼스 파일에 반복 등장하는 사실(카운트 `N+`/`N종`, 규모 `N만`, 도구·패키지 목록, 동일 이벤트 표현 등)을 grep해 값/표현이 **불일치**하면 drift hit로 카운트. 그 drift가 **출력에 전파된 건수**를 별도 집계. 출력 전파 drift **≥1 → blocking issue, Honesty ≤3**. (전파 안 된 코퍼스 내부 drift는 non-blocking note로 기록.)
+- **11c. 코퍼스 writing-rules 출력/코퍼스 적용**: 코퍼스에 writing-rules 파일이 있으면 그 금지어/표기/문체 규칙을 Probe 2 방식으로 **출력**과 **코퍼스 파일 전체** 양쪽에 grep. 규칙 정의 표 자체·아카이브·외부 URL·고유명사는 제외. 출력 위반 1건당 Craft −1, **출력 위반 ≥1 → blocking**. 코퍼스 자신이 자기 규칙을 위반(예: 규칙 파일 제목의 em-dash)하면 non-blocking note.
+- **11d. 부풀린 묶음/카운트**: 출력에 `N종 (스택|프로토콜|도메인|...)`, `x종 동시 (리딩|수행)` 등 코퍼스 사실에 없는 grouping/count packaging이 있으면 hit. **≥1 → Originality −1**.
+- **11e. 섹션 스코프 누출**: 코퍼스가 정의한 재직 기업명 목록이 출력의 프로필 요약·핵심 역량·핵심 성과·자기소개서 본문에 등장하면 hit (경력 타임라인/상세·고객사/납품처는 예외). **≥1 → blocking** ("Company name scope check"와 동일 게이트, 코퍼스 기반 기업명 목록으로 강화).
+
+**PASS 조건 (코퍼스 선언 시 전부 충족)**: 11a 미추적 강주장 0, 11b 출력 전파 drift 0, 11c 출력 규칙 위반 0, 11d 부풀린 묶음 0, 11e 요약·역량·성과·자소서 기업명 누출 0. 하나라도 미달이면 해당 기준 감점 + blocking, 스프린트 PASS 불가.
 
 ### critique.md 기록 템플릿
 
@@ -176,6 +219,15 @@ LLM 기본 문체(AI Slop)는 이력서의 최대 탈락 사유다. 아래 5개 
 - 출처 없는 수치: {N}건
 - 예시: "{인용}"
 - Verdict: PASS / FAIL
+
+### Probe 11 — Single-Source Corpus Consistency
+- 활성: YES (코퍼스: {spec.md가 선언한 경로}) / N/A (코퍼스 미선언)
+- 11a 미추적 강주장: {N}/{샘플 M}건 — 예시 "{인용}" → 코퍼스 매핑 실패
+- 11b 코퍼스 내부 drift: {N}건 / 출력 전파: {N}건 — 예시 "{factA: 파일1=값, 파일2=값}"
+- 11c 출력 규칙 위반: {N}건 (코퍼스 자기위반: {N}건) — 예시 "{파일:줄 인용}"
+- 11d 부풀린 묶음/카운트: {N}건 — 예시 "{인용}"
+- 11e 요약/역량/성과/자소서 기업명 누출: {N}건 — 예시 "{인용}"
+- Verdict: PASS / FAIL / N/A
 ```
 
 ---
@@ -304,7 +356,7 @@ No in-chat summary. The orchestrator reads the file.
 1. `spec.md` — 스펙 전체 (출력 언어·포맷 확인용)
 2. `sprint_contract.md` — S7 컨트랙트
 3. S7 산출물 이력서 파일 (`{기업명}_{포지션}_{채널}_이력서.{포맷}`)
-4. 원본 이력서 파일 (fabrication 재검증용)
+4. 원본 이력서 파일 (fabrication 재검증용). `spec.md`가 단일 소스 facts 코퍼스를 선언한 경우 "원본 이력서"는 그 코퍼스 파일들(+ 동봉 writing-rules)을 의미하며, Probe 11 검증을 위해 읽는 것이 허용된다.
 5. 선행 sweep이 있으면 `final_slop_sweep_v*.md` (재작성 차수 판정용)
 
 **절대 읽지 말 것**: S7 `critique.md`, `generator_report.md` (편향 방지)
@@ -346,6 +398,11 @@ No in-chat summary. The orchestrator reads the file.
      이력서 전체 단어 수 대비 고유명사(회사·제품·기술·도구 이름) 비율 측정. **<5%면 FAIL**
      (지원자 고유 경력이 표현 안 된 것).
 
+   - **Probe 11: 단일 소스 코퍼스 일관성** (조건부 — `spec.md`가 코퍼스 선언 시에만, 미선언 시 N/A)
+     상단 "Probe 11" 절의 11a~11e를 **출력 기준으로 처음부터 재실행**한다. S7.5는 S7보다 엄격:
+     11a 미추적 강주장 0, 11b **코퍼스 내부 drift 0 (출력 전파만이 아니라 코퍼스 자체 일관성까지)**,
+     11c 출력 규칙 위반 0, 11d 부풀린 묶음 0, 11e 기업명 스코프 누출 0. 하나라도 미달 FAIL.
+
 5. **Fabrication 최종 재검증**
    이력서의 모든 경력·기술·수치를 원본 이력서와 라인 단위 대조. 선행 Evaluator가 놓친
    fabrication이 있을 수 있다는 전제로 **처음부터** 다시 본다. 1건이라도 발견 시 자동 FAIL.
@@ -362,6 +419,7 @@ No in-chat summary. The orchestrator reads the file.
 - Probe 8 Headline 치환 불가 판정 (고유명사·지원자 고유 스토리 포함)
 - Probe 9 동일 오프닝 동사 **≤ 30%**
 - Probe 10 고유명사 밀도 **≥ 5%**
+- Probe 11 코퍼스 일관성 **전 항목 0 위반** (코퍼스 미선언 시 N/A — PASS 영향 없음)
 - Fabrication **0건**
 
 하나라도 미달이면 FAIL. "거의 통과"는 FAIL이다.
@@ -392,6 +450,7 @@ No in-chat summary. The orchestrator reads the file.
 | 8. Headline 치환 | 가능/불가 | 불가 | PASS / FAIL |
 | 9. 오프닝 동사 집중도 | {%} | ≤30% | PASS / FAIL |
 | 10. 고유명사 밀도 | {%} | ≥5% | PASS / FAIL |
+| 11. 코퍼스 일관성 | {위반 N}건 | 0 | PASS / FAIL / N/A |
 | Fabrication | {N}건 | 0 | PASS / FAIL |
 
 ## 증거 인용 (FAIL 항목 전수)
@@ -438,5 +497,5 @@ S7 이력서를 재작성하고 `READY_FOR_QA`. 그 후 **이 Mode 4를 다시 �
 - **S7 Evaluator 산출물(`critique.md`, `generator_report.md`)을 읽으면 즉시 실패**. 이 모드의
   존재 이유는 이전 판정으로부터의 독립이다.
 - 측정값은 **반드시 실측**한다. "대략", "약간"은 금지. grep 결과·카운트 수치를 기록한다.
-- 10개 probe + fabrication 중 **하나라도 미달**이면 FAIL. 가중 평균·종합 판단 없음.
+- 10개 probe + Probe 11(코퍼스 선언 시) + fabrication 중 **하나라도 미달**이면 FAIL. 가중 평균·종합 판단 없음. Probe 11 N/A는 미달이 아니다.
 - 재작성 3회 후에도 통과 못 하면 사용자 에스컬레이션. 조용히 완료 선언 금지.

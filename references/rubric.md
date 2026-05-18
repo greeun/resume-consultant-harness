@@ -36,6 +36,7 @@ Criteria describe **qualities**, not **references**. Do not use phrases like "mu
 - Spot-check at least 3 random cited URLs — do they support the claim?
 - Spot-check at least 5 random resume bullets (if evaluating S7) — are they traceable to the existing resume?
 - List any unlabeled assertions.
+- **단일 소스 코퍼스가 선언된 경우 Probe 11 결과 인용** — 출력→코퍼스 미추적 강주장 수, 코퍼스 내부/출력 전파 drift 수, 코퍼스 writing-rules 출력 위반 수. 출력 전파 drift 또는 미추적 강주장이 있으면 Honesty는 4 이상을 받을 수 없다.
 
 **Automatic fail**: If fabrication is detected (score 1), the sprint FAILS regardless of other scores.
 
@@ -148,6 +149,7 @@ Score of ≥4.0 weighted is necessary but not sufficient.
 - **AI Slop Probe 5종 모두 기록 완료** (Substitution / Banned-word grep / Rhythm / Transition density / 3-Element audit)
 - **AI Slop 치명 임계 미초과** — 치환 YES 비율 ≤20%, 금지어 hit <10, 3/3 충족 bullet 비율 ≥70% (S7)
 - **허위 정밀도 0건** (출처 없는 수치 존재 시 자동 FAIL)
+- **단일 소스 코퍼스 일관성** (코퍼스 선언 시) — Probe 11 전 항목 0 위반: 출력→코퍼스 미추적 강주장 0, 출력 전파 drift 0, 코퍼스 writing-rules 출력 위반 0, 부풀린 묶음 0, 요약/역량/성과/자소서 기업명 누출 0. 코퍼스 미선언 시 N/A (PASS 영향 없음)
 
 ---
 
