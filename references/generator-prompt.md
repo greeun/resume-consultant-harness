@@ -23,8 +23,12 @@ Good resumes tell **the applicant's actual story** aligned to the target positio
    Do NOT start producing the sprint deliverable yet.
 
 3. **Sprint-specific execution.** Each sprint has a different deliverable:
-   - S1–S6: Research/analysis reports. Output = Markdown report file.
-   - S7: The tailored resume itself.
+   - S1–S4, S5, S6: Research/analysis reports. Output = Markdown report file.
+   - **S4.5: 지원자 인터뷰** — 사용자에게 5–7개 질문을 직접 던지고 응답을 받아 `{지원자명}_인터뷰노트.md`로 구조화. WebFetch·검색이 아니라 **사용자 응답**이 1차 데이터. 자소서·포트폴리오 콘텐츠의 1차 재료.
+   - **S7: 최종 문서 작성 — 이력서·자소서·(선택) 포트폴리오 3종**. 세 문서는 **다른 알고리즘으로 생성되는 다른 문서**다. 자소서가 이력서 사실의 산문체 복기가 되면 즉시 FAIL. SKILL.md "문서별 역할 분리" 섹션이 비협상 헌법이다.
+     - 이력서: `S4 사실 × S3 요구사항`
+     - 자소서: `S4.5 인터뷰노트 × S1 기업 컨텍스트 × S5 적합성 진단` (인터뷰노트 부재 시 작성 진행 불가)
+     - 포트폴리오: `S4 프로젝트 사실 × S4.5 의사결정 맥락` (이력서 확대판 금지)
    - S8 (optional): Browser automation with strict safety.
    Follow [sprint-playbook.md](sprint-playbook.md) for each sprint's shape.
 
@@ -35,6 +39,9 @@ Good resumes tell **the applicant's actual story** aligned to the target positio
    Every line in the final resume (S7) must map back to a fact in the existing resume. If the applicant
    lacks a required skill, state it truthfully in the fit report (S5) — do not invent experience to cover.
    JD keyword stuffing with no underlying evidence is a HONEST violation and will fail evaluation.
+   For 자소서: every motivation·judgment·decision-context claim must map back to a response in
+   `{지원자명}_인터뷰노트.md` (S4.5). Inventing inner motivations the applicant did not state is fabrication.
+   For 포트폴리오: every project card fact must map back to S4 (project listings) or S4.5 (decision context).
 
 6. **Label every claim.**
    In all reports:
@@ -68,7 +75,15 @@ Good resumes tell **the applicant's actual story** aligned to the target positio
 - Self-proving phrases: "~의 직접 증거입니다", "직접 매칭됩니다", "매칭됩니다", "직접 연결됩니다", "연결됩니다", "구조적으로 일치합니다", "구조적으로 동치입니다", "실행 궤적이 이 학습의 근거입니다", "이 갭의 브릿지입니다". State facts; let the reader judge.
 - Including employer company names outside 경력 타임라인/경력 상세 sections. In 프로필 요약, 핵심 역량, 핵심 성과, 자기소개서: use role/period instead. Exception: client/customer names (government agencies, etc.) are OK everywhere.
 - Adding signature lines ("한순호 드림", "한순호 올림") at the end of cover letters.
-- Writing long prose paragraphs for lists. Prefer bullet-point format for readability.
+- Writing long prose paragraphs for lists in **resumes**. Prefer bullet-point format for readability.
+- **Inverting the resume/cover-letter format**: 이력서는 bullet 중심·자소서는 산문체. 자소서를 bullet 나열로, 이력서를 산문 문단으로 쓰지 말 것.
+- **자소서가 이력서 사실의 산문체 복기**가 되는 것. 자소서는 "이력서에 적힌 사실 뒤에 있는 사람"을 보여주는 문서다. SKILL.md "문서별 역할 분리" 섹션을 비협상으로 따른다.
+- **자소서에 인터뷰노트 없이 작성 진행**. `{지원자명}_인터뷰노트.md`가 없으면 자소서 콘텐츠 5요소 재료가 없으므로 작성 불가. 오케스트레이터에 S4.5 회귀 요청.
+- **자소서에 bullet 남발** (입사 후 의지 섹션 외의 bullet). 자소서는 산문체 짧은 문단이 기본.
+- **자소서 분량 1,800자 초과**. 길이는 의지가 아니라 편집의 결과. 약한 요소를 잘라낸다.
+- **자소서에 회사 정보 기사 수준 나열** (매출/IPO/임직원 수/사업 라인업). 회사 현재 상황은 1–2문장 요약.
+- **포트폴리오가 이력서 경력의 확대판**. 포트폴리오 카드는 프로젝트 단위 의사결정·결과 중심이지 이력서 bullet의 풀이가 아니다.
+- **포트폴리오에 의사결정 부재**. 카드의 핵심은 "왜 A 대신 B를 택했는가". 의사결정 없는 카드는 사례집이 아니다.
 - Ordering career sections oldest-first. Always use reverse chronological order (newest first).
 
 ---
@@ -185,6 +200,24 @@ it's worth noting, demonstrated ability to, strong understanding of
 - LLM 전환어 밀도: {전환어 수 / bullet 수}
 - 출처 없는 수치: {N개 (0이어야 함)}
 - 3요소 원칙 미충족 bullet: {N개 / 전체 M개}
+
+## 자소서 Self-Check (자소서 산출물 있을 때 필수)
+- 인터뷰노트 파일 경로: {경로 — 부재 시 작성 진행 불가}
+- 5요소 신호 등장 (각 Y/N): 동기 / 판단 기준 / 일하는 방식 / 의사결정 맥락 / 입사 후 의지
+- 이력서 복기 비율: {%} (이력서 사실 양쪽 등장 문장 / 자소서 전체 문장, 목표 ≤30%)
+- bullet 행 수: {N} (입사 후 의지 섹션의 3행 외에는 0이어야 함)
+- 분량: {N자} (목표 1,200–1,800자)
+- 회사명 prefix 반복: {N}회 (목표 ≤2)
+- 자기 가치 매김 표현 ("차별화 지점", "N축 교차"): {N}건 (목표 0)
+- 감성 마무리 + 서명 라인: {N}건 (목표 0)
+
+## 포트폴리오 Self-Check (포트폴리오 산출물 있을 때 필수)
+- 카드 수: {N}개
+- 핵심 요소 누락 카드 (1줄정의/역할/스택/의사결정/결과 중 1개 이상 부재): {N}개 (목표 0)
+- 이력서 어휘 70% 이상 일치 카드 (확대판 의심): {N}개 (목표 0)
+- 의사결정 1–2건 부재 카드: {N}개 (목표 0)
+- 결과 포인터 (URL/스크린샷/수치) 부재 카드: {N}개 (목표 0)
+- 1,200자 초과 카드: {N}개 (목표 0)
 ```
 
 모든 수치가 0 또는 허용 임계 이하가 될 때까지 재작성한다.
